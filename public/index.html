@@ -12,135 +12,149 @@
 <meta property="og:image" content="https://catherinecrusher.com/assets/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f4f1ea; --paper-2:#ebe6dc; --ink:#1c1e22; --graphite:#53575f; --faint:#8a8d93;
-    --rule:#d6d0c4; --mark:#b4441f; --white:#fff;
-    --serif:"Source Serif 4",Georgia,serif; --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    --cobalt:#1c3fd6; --cobalt-deep:#132c9e; --lime:#d4ff3f; --coral:#ff6a4d;
+    --ink:#0f1222; --soft:#4b5068; --line:#dfe2ec; --paper:#ffffff; --mist:#f2f4fa;
+    --sans:"Archivo",system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
   a{color:inherit}
   img,video,iframe{display:block;max-width:100%}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
-  .mono{font-family:var(--mono);font-size:.8rem;color:var(--graphite);letter-spacing:0}
-  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:-.01em}
-  p a, .link{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:3px;text-decoration-thickness:1.5px}
-  p a:hover,.link:hover{color:var(--mark)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  .display{font-stretch:125%;font-weight:850;line-height:.95;letter-spacing:-.02em}
+  .tag{font-family:var(--mono);font-size:.78rem;font-weight:500}
+  .link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+  header{position:sticky;top:0;z-index:30;background:var(--cobalt);color:#fff}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .nav .who{font-family:var(--serif);font-size:1.15rem;font-weight:600;text-decoration:none}
-  .nav ul{display:flex;gap:30px;list-style:none;align-items:center}
-  .nav ul a{text-decoration:none;font-size:.95rem}
-  .nav ul a:hover{color:var(--mark)}
-  .nav .num{font-family:var(--mono);font-size:.72rem;color:var(--faint);margin-right:5px}
+  .nav .who{font-stretch:125%;font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em}
+  .nav .who span{color:var(--lime)}
+  .nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  .nav ul a{text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav ul a:hover{color:var(--lime)}
+  .pill{display:inline-block;background:var(--lime);color:var(--ink)!important;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s}
+  .pill:hover{transform:translateY(-2px)}
 
-  /* Opening */
-  .open{padding:72px 0 80px;border-bottom:1px solid var(--rule)}
-  .open .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:72px;align-items:start}
-  .open .meta{margin-bottom:28px}
-  .open h1{font-size:clamp(2.6rem,5.6vw,4.4rem);max-width:15ch}
-  .lede{font-size:1.22rem;color:var(--graphite);margin-top:26px;max-width:46ch}
-  .proof{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--ink)}
-  .proof div{padding:18px 18px 0 0}
-  .proof div+div{padding-left:18px;border-left:1px solid var(--rule)}
-  .proof .n{font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.1}
-  .proof .n.key{color:var(--mark)}
-  .proof p{font-size:.92rem;color:var(--graphite);margin-top:6px}
-  .actions{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:40px}
-  .btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:13px 22px;font-weight:500;font-size:.98rem}
-  .btn:hover{background:var(--mark)}
-  .portrait{position:relative}
-  .portrait video{width:100%;aspect-ratio:9/14;object-fit:cover;background:var(--paper-2);filter:saturate(.92)}
-  .portrait figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-  .portrait button{font:inherit;font-family:var(--mono);font-size:.78rem;background:none;border:none;border-bottom:1px solid var(--graphite);color:var(--graphite);cursor:pointer;padding:0}
-  .portrait button:hover{color:var(--mark);border-color:var(--mark)}
+  .hero{background:var(--cobalt);color:#fff;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end;padding-top:64px}
+  .hero .kicker{color:var(--lime);margin-bottom:22px;display:block}
+  .hero h1{font-size:clamp(3rem,7.2vw,6.2rem)}
+  .hero h1 em{font-style:italic;font-weight:300;font-stretch:100%;color:var(--lime)}
+  .hero .lede{font-size:1.2rem;color:#dfe5ff;margin:28px 0 36px;max-width:48ch}
+  .hero .acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-bottom:56px}
+  .hero .acts .link{color:#fff;text-decoration-color:var(--lime)}
+  .portrait{position:relative;align-self:end;margin-right:28px}
+  .portrait::before{content:"";position:absolute;inset:28px -28px 0 28px;background:var(--lime);border-radius:200px 200px 0 0}
+  .portrait video{position:relative;width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:200px 200px 0 0;background:var(--cobalt-deep)}
+  .portrait button{position:absolute;right:12px;bottom:14px;z-index:2;font:inherit;font-family:var(--mono);font-size:.72rem;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:7px 12px;cursor:pointer}
+  .stats{background:var(--ink);color:#fff}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stats .wrap>div{padding:30px 24px 28px 0}
+  .stats .wrap>div+div{padding-left:24px;border-left:1px solid #2a2f45}
+  .stats b{display:block;font-stretch:125%;font-weight:850;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:var(--lime);letter-spacing:-.02em}
+  .stats span{display:block;color:#b7bcd0;margin-top:8px;font-size:.95rem}
 
-  /* Sections */
-  section{padding:88px 0;border-bottom:1px solid var(--rule)}
-  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:44px;align-items:baseline}
-  .sec-head h2{font-size:clamp(2rem,3.6vw,2.7rem)}
-  .entry{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--rule)}
-  .entry .side{display:flex;flex-direction:column;gap:6px}
-  .entry h3{font-size:1.6rem;margin-bottom:14px}
-  .entry p{color:var(--graphite);max-width:66ch}
-  .entry p+p{margin-top:12px}
+  section{padding:96px 0}
+  .head{display:flex;align-items:baseline;gap:22px;margin-bottom:48px;flex-wrap:wrap}
+  .head .num{font-stretch:125%;font-weight:900;font-size:clamp(3rem,6vw,5rem);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--cobalt)}
+  .head h2{font-size:clamp(2.2rem,4.6vw,3.8rem)}
 
-  /* Case study */
-  .case .body{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px}
-  .case .body h3{grid-column:1/-1;margin-bottom:0}
-  .case dl{display:grid;gap:18px}
-  .case dt{font-family:var(--mono);font-size:.78rem;color:var(--faint)}
-  .case dd{color:var(--graphite);margin-top:3px}
-  .ledger{border-top:1px solid var(--ink);align-self:start}
-  .ledger div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:.95rem}
-  .ledger span:last-child{font-family:var(--mono);font-size:.88rem;white-space:nowrap}
-  .ledger .key span:last-child{color:var(--mark);font-weight:500}
-  .ledger-note{font-size:.84rem;color:var(--faint);margin-top:10px}
-  .spec{background:var(--white);border:1px solid var(--rule);padding:22px 24px;align-self:start}
-  .spec .mono{display:block;margin-bottom:12px}
-  .spec ol{list-style:none;counter-reset:s}
-  .spec li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;padding:8px 0;border-top:1px solid var(--paper-2);font-size:.95rem}
-  .spec li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:.78rem;color:var(--mark);padding-top:2px}
+  .case{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding:44px 0;border-top:3px solid var(--ink)}
+  .case .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip{font-family:var(--mono);font-size:.72rem;font-weight:500;background:var(--mist);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .case h3{font-stretch:115%;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;margin-bottom:20px;letter-spacing:-.01em}
+  .case dt{font-weight:700;font-size:.82rem;color:var(--cobalt);margin-top:16px}
+  .case dd{color:var(--soft)}
+  .case dd a{color:var(--cobalt);font-weight:600}
+  .board{background:var(--cobalt);color:#fff;border-radius:22px;padding:26px 28px;align-self:start}
+  .board .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:.98rem}
+  .board .row:last-child{border-bottom:none}
+  .board .row b{font-stretch:115%;font-weight:800;white-space:nowrap}
+  .board .row.hot b{color:var(--lime)}
+  .board.lime{background:var(--lime);color:var(--ink)}
+  .board ol{list-style:none;counter-reset:s}
+  .board li{counter-increment:s;display:grid;grid-template-columns:42px 1fr;padding:11px 0;border-bottom:1px solid rgba(15,18,34,.15)}
+  .board li:last-child{border-bottom:none}
+  .board li::before{content:counter(s,decimal-leading-zero);font-stretch:125%;font-weight:900;font-size:1.1rem}
+  .board .cap{font-family:var(--mono);font-size:.74rem;display:block;margin-bottom:6px;opacity:.75}
+  .board.ink{background:var(--ink)}
+  .board.ink .row b{color:var(--lime)}
 
-  /* Ventures */
-  .ventures{display:grid;grid-template-columns:1fr 1fr;gap:40px 36px}
-  .venture .frame{border:1px solid var(--rule);background:var(--white)}
-  .venture .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--rule)}
-  .venture .bar i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
-  .venture .bar .mono{margin-left:8px;font-size:.74rem}
-  .venture .view{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--paper-2)}
+  #ventures{background:var(--mist)}
+  .ventures{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .venture{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+  .venture:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(28,63,214,.45)}
+  .venture .view{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--cobalt-deep)}
   .venture .view iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
   .venture .view a{position:absolute;inset:0}
-  .venture h3{font-size:1.4rem;margin:18px 0 6px}
-  .venture .role{margin-bottom:8px;display:block}
-  .venture p{color:var(--graphite);font-size:.98rem}
-  .venture .go{display:inline-block;margin-top:10px;font-size:.95rem}
-  .venture.text .frame{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:var(--paper-2);border-style:dashed}
+  .venture .txt{padding:22px 26px 26px}
+  .venture .role{color:var(--cobalt)}
+  .venture h3{font-stretch:115%;font-weight:800;font-size:1.5rem;margin:6px 0 8px;letter-spacing:-.01em}
+  .venture p{color:var(--soft)}
+  .venture .go{display:inline-block;margin-top:12px;color:var(--cobalt);text-decoration-color:var(--lime)}
 
-  /* Background */
-  .timeline .entry{padding:22px 0}
-  .timeline h3{font-size:1.25rem;margin-bottom:4px}
-  .creds{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
-  .creds div{padding:16px 0;border-top:1px solid var(--rule)}
-  .creds strong{display:block;font-weight:600}
-  .creds span{color:var(--graphite);font-size:.95rem}
+  .tl{position:relative;margin-left:8px}
+  .tl::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--cobalt)}
+  .tl .item{position:relative;display:grid;grid-template-columns:190px 1fr;gap:28px;padding:0 0 30px 34px}
+  .tl .item::before{content:"";position:absolute;left:-6px;top:6px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--cobalt)}
+  .tl .item.now::before{background:var(--lime)}
+  .tl .when{font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--cobalt);padding-top:3px}
+  .tl h3{font-stretch:110%;font-weight:750;font-size:1.2rem;line-height:1.25;margin-bottom:4px}
+  .tl p{color:var(--soft)}
+  .tl .item.fun h3{color:var(--coral)}
+  .creds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+  .creds div{background:var(--mist);border-radius:18px;padding:20px}
+  .creds strong{display:block;font-stretch:110%;font-weight:750;line-height:1.25;margin-bottom:6px}
+  .creds span{color:var(--soft);font-size:.92rem}
 
-  /* References */
-  .ref blockquote{font-family:var(--serif);font-size:1.32rem;line-height:1.5;max-width:60ch}
+  .refs{background:var(--cobalt);color:#fff}
+  .refs .head .num{-webkit-text-stroke-color:var(--lime)}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .quotes figure{border-top:3px solid var(--lime);padding-top:22px}
+  .quotes blockquote{font-size:1.18rem;line-height:1.5}
+  .quotes blockquote::before{content:"\201C";display:block;font-stretch:125%;font-weight:900;font-size:4rem;line-height:.6;color:var(--lime);margin-bottom:10px}
+  .quotes figcaption{margin-top:18px;font-weight:700}
+  .quotes figcaption span{display:block;font-weight:400;color:#c9d2ff;font-size:.9rem}
 
-  /* Contact */
-  .contact{background:var(--ink);color:var(--paper);border-bottom:none}
-  .contact .sec-head h2{color:var(--paper)}
-  .contact .mono{color:#a9acb2}
-  .contact-grid{display:grid;grid-template-columns:200px 1fr;gap:40px}
-  .contact p{color:#c9cbcf;max-width:56ch}
-  .contact .links{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:30px;align-items:center}
-  .contact .links a{color:var(--paper)}
-  .contact .btn{background:var(--paper);color:var(--ink)}
-  .contact .btn:hover{background:var(--mark);color:var(--paper)}
-  .contact .also{margin-top:44px;padding-top:22px;border-top:1px solid #3a3d44;font-size:.95rem}
-  .contact .also a{color:var(--paper);text-decoration-color:var(--mark)}
-  footer{background:var(--ink);color:#8d9096;padding:0 0 36px}
-  footer .wrap{display:flex;justify-content:space-between;gap:20px;font-family:var(--mono);font-size:.76rem;border-top:1px solid #3a3d44;padding-top:20px}
+  .contact{background:var(--lime);color:var(--ink)}
+  .contact .head{margin-bottom:10px}
+  .contact .head .num{-webkit-text-stroke-color:var(--ink)}
+  .contact h2.big{font-size:clamp(3rem,9vw,8rem)}
+  .contact .cgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-top:30px}
+  .contact p{font-size:1.15rem;max-width:48ch}
+  .contact .acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:26px}
+  .contact .btn{display:inline-block;background:var(--ink);color:#fff;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s}
+  .contact .btn:hover{transform:translateY(-2px)}
+  .contact .also{background:#fff;border-radius:22px;padding:24px 26px}
+  .contact .also p{font-size:1rem;margin-bottom:10px}
+  .contact .also p:last-child{margin-bottom:0}
+  .contact .also a{font-weight:700;color:var(--cobalt)}
+  footer{background:var(--ink);color:#9aa0b8}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px;font-family:var(--mono);font-size:.76rem}
 
-  @media (max-width:900px){
+  @media (max-width:980px){
+    .hero .grid{grid-template-columns:1fr;padding-top:44px;gap:20px}
+    .portrait{max-width:320px;width:78%;margin:0 auto;left:-14px}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stats .wrap>div,.stats .wrap>div+div{padding:22px 16px 22px 0;border-left:none}
+    .stats .wrap>div:nth-child(even){padding-left:16px;border-left:1px solid #2a2f45}
+    .case,.ventures,.quotes,.contact .cgrid{grid-template-columns:1fr}
+    .creds{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:700px){
     body{font-size:16px}
-    .wrap{padding:0 22px}
+    .hero h1{font-size:8.6vw}
+    .stats b{font-size:1.7rem;white-space:nowrap}
+    .wrap{padding:0 20px}
     .nav ul li:not(:last-child){display:none}
-    .open{padding:40px 0 56px}
-    .open .grid{grid-template-columns:1fr;gap:40px}
-    .portrait{max-width:380px}
-    .proof{grid-template-columns:1fr}
-    .proof div,.proof div+div{padding:14px 0;border-left:none;border-bottom:1px solid var(--rule)}
-    section{padding:60px 0}
-    .sec-head,.entry,.contact-grid{grid-template-columns:1fr;gap:10px}
-    .case .body,.ventures,.creds{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .tl .item{grid-template-columns:1fr;gap:4px;padding-left:28px}
+    .creds{grid-template-columns:1fr}
     footer .wrap{flex-direction:column}
   }
 </style>
@@ -149,161 +163,154 @@
 
 <header>
   <div class="wrap nav">
-    <a class="who" href="#top">Catherine Crusher</a>
+    <a class="who" href="#top">Catherine Crusher<span>.</span></a>
     <ul>
-      <li><a href="#work"><span class="num">01</span>Work</a></li>
-      <li><a href="#ventures"><span class="num">02</span>Ventures</a></li>
-      <li><a href="#background"><span class="num">03</span>Background</a></li>
-      <li><a href="#contact"><span class="num">05</span>Contact</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#ventures">Ventures</a></li>
+      <li><a href="#background">Experience</a></li>
+      <li><a class="pill" href="#contact">Get in touch</a></li>
     </ul>
   </div>
 </header>
 
 <main id="top">
-  <!-- OPENING -->
-  <div class="open">
+  <div class="hero">
     <div class="wrap grid">
       <div>
-        <p class="mono meta">Phoenix, Arizona · Co-founder, Law Firm Systems Co.</p>
-        <h1>I turn consultations into clients.</h1>
-        <p class="lede">For four years I ran client acquisition inside a fast-growing consumer law firm: from the scheduled consultation through the signed agreement and the handoff to the attorney. Now I build those systems, and the AI tools behind them, for law firms and small businesses.</p>
-        <div class="proof">
-          <div><div class="n">2,000+</div><p>consultations</p></div>
-          <div><div class="n">1,071+</div><p>matters signed</p></div>
-          <div><div class="n key">$3.67M+</div><p>in new-client revenue</p></div>
-        </div>
-        <div class="actions">
-          <a class="btn" href="https://tally.so/r/LDp1Vv" target="_blank" rel="noopener" data-tally-open="LDp1Vv" data-tally-layout="modal" data-tally-width="560" data-tally-emoji-text="👋" data-tally-emoji-animation="none">Send me a note</a>
-          <a class="link" href="https://www.linkedin.com/in/catherinecrusher/" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="tag kicker">Phoenix, Arizona · Co-founder, Law Firm Systems Co.</span>
+        <h1 class="display">I turn consultations into <em>clients.</em></h1>
+        <p class="lede">For four years I ran client acquisition at a fast-growing Seattle law firm, from the scheduled consultation through the signed agreement and the handoff to the attorney. Now I build those systems, and the AI tools behind them, for law firms and small businesses.</p>
+        <div class="acts">
+          <a class="pill" href="https://tally.so/r/LDp1Vv" target="_blank" rel="noopener" data-tally-open="LDp1Vv" data-tally-layout="modal" data-tally-width="560" data-tally-emoji-text="👋" data-tally-emoji-animation="none">Send me a note</a>
           <a class="link" href="assets/Catherine-Crusher-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+          <a class="link" href="https://www.linkedin.com/in/catherinecrusher/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <figure class="portrait">
         <video id="heroVideo" src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Catherine Crusher"></video>
-        <figcaption><span class="mono">Catherine Crusher</span><button id="pauseBtn" type="button">Pause</button></figcaption>
+        <button id="pauseBtn" type="button">Pause</button>
       </figure>
     </div>
   </div>
+  <div class="stats">
+    <div class="wrap">
+      <div><b>2,000+</b><span>consultations</span></div>
+      <div><b>1,071+</b><span>matters signed</span></div>
+      <div><b>$3.67M+</b><span>in new-client revenue</span></div>
+      <div><b>70–83%</b><span>close rate in peak months</span></div>
+    </div>
+  </div>
 
-  <!-- 01 WORK -->
   <section id="work">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">01 / Selected work</span><h2>What I've built, and what it did</h2></div>
+      <div class="head"><span class="num">01</span><h2 class="display">Selected work</h2></div>
 
-      <div class="entry case">
-        <div class="side"><span class="mono">2022–2026</span><span class="mono">Senior Client Services Director</span><span class="mono">View Ridge Family Law &amp; Estate Planning, Seattle</span></div>
-        <div class="body">
+      <article class="case">
+        <div>
+          <div class="meta"><span class="chip">2022–2026</span><span class="chip">Senior Client Services Director</span><span class="chip">View Ridge Law, Seattle</span></div>
           <h3>A non-attorney sales team that signs clients</h3>
           <dl>
-            <div><dt>The problem</dt><dd>Consultations decide whether a caller becomes a client. The firm needed them run well, every time, without pulling attorneys off legal work.</dd></div>
-            <div><dt>What I did</dt><dd>Trained four non-attorney sales reps to run consultations. Redesigned qualification and intake, which cut the sales cycle from 23 days to about 10. Designed the handoff process from sales to the legal team. Co-implemented the Lawmatics CRM and LawPay, and designed AI-assisted workflows for documenting consultations.</dd></div>
+            <dt>The problem</dt><dd>Consultations decide whether a caller becomes a client. The firm needed them run well, every time, without pulling attorneys off legal work.</dd>
+            <dt>What I did</dt><dd>Trained four non-attorney sales reps to run consultations. Redesigned qualification and intake, which cut the sales cycle from 23 days to about 10. Designed the handoff process from sales to the legal team. Co-implemented the Lawmatics CRM and LawPay, and designed AI-assisted workflows for documenting consultations.</dd>
           </dl>
-          <div>
-            <div class="ledger">
-              <div><span>Consultations</span><span>2,000+</span></div>
-              <div><span>Matters signed</span><span>1,071+</span></div>
-              <div class="key"><span>New-client revenue</span><span>$3.67M+</span></div>
-              <div><span>Average close rate</span><span>55%</span></div>
-              <div><span>Close rate, peak months</span><span>70–83%</span></div>
-              <div><span>Sales cycle</span><span>23 → ~10 days</span></div>
-            </div>
-          </div>
         </div>
-      </div>
+        <div class="board">
+          <div class="row"><span>Consultations</span><b>2,000+</b></div>
+          <div class="row"><span>Matters signed</span><b>1,071+</b></div>
+          <div class="row hot"><span>New-client revenue</span><b>$3.67M+</b></div>
+          <div class="row"><span>Average close rate</span><b>55%</b></div>
+          <div class="row hot"><span>Close rate, peak months</span><b>70–83%</b></div>
+          <div class="row"><span>Sales cycle</span><b>23 → ~10 days</b></div>
+        </div>
+      </article>
 
-      <div class="entry case">
-        <div class="side"><span class="mono">Jul 2026–</span><span class="mono">Law Firm Systems Co.</span></div>
-        <div class="body">
+      <article class="case">
+        <div>
+          <div class="meta"><span class="chip">Jul 2026–</span><span class="chip">Law Firm Systems Co.</span></div>
           <h3>The First Contact Review</h3>
           <dl>
-            <div><dt>The problem</dt><dd>Most firm owners have never heard what a new caller hears. Leads get lost before a consultation is ever booked, and nobody sees it happen.</dd></div>
-            <div><dt>What I did</dt><dd>Designed and co-built a review that tests a firm's front door the way a prospective client would, then reports exactly what happened. Every finding is a time, a quote, or a count. <a href="https://lawfirmsystemsco.com/first-contact-review" target="_blank" rel="noopener">See the review</a></dd></div>
+            <dt>The problem</dt><dd>Most firm owners have never heard what a new caller hears. Leads get lost before a consultation is ever booked, and nobody sees it happen.</dd>
+            <dt>What I did</dt><dd>Designed and co-built a review that tests a firm's front door the way a prospective client would, then reports exactly what happened. Every finding is a time, a quote, or a count. <a href="https://lawfirmsystemsco.com/first-contact-review" target="_blank" rel="noopener">See the review →</a></dd>
           </dl>
-          <div class="spec">
-            <span class="mono">How a review works</span>
-            <ol>
-              <li>Three calls to the firm, on different days and at different times</li>
-              <li>One web inquiry, timed until a person replies</li>
-              <li>The follow-through: confirmations, reminders, and cancellations</li>
-              <li>A 5–9 page report within two weeks, with prioritized fixes and suggested language for staff</li>
-            </ol>
-          </div>
         </div>
-      </div>
+        <div class="board lime">
+          <span class="cap">How a review works</span>
+          <ol>
+            <li>Three calls to the firm, on different days and at different times</li>
+            <li>One web inquiry, timed until a person replies</li>
+            <li>The follow-through: confirmations, reminders, and cancellations</li>
+            <li>A 5–9 page report within two weeks, with prioritized fixes and suggested language for staff</li>
+          </ol>
+        </div>
+      </article>
 
-      <div class="entry case">
-        <div class="side"><span class="mono">2025–</span><span class="mono">AI, applied</span></div>
-        <div class="body">
+      <article class="case">
+        <div>
+          <div class="meta"><span class="chip">2025–</span><span class="chip">AI, applied</span></div>
           <h3>Four live websites, built with AI</h3>
           <dl>
-            <div><dt>The problem</dt><dd>Small firms and businesses hear a lot about AI and see very little of it working.</dd></div>
-            <div><dt>What I did</dt><dd>Designed and built four live sites with AI tools, including this one. For Law Firm Systems Co., I vibe-coded the site and used AI to build three industry-specific calculators. At Hustle &amp; Bot, I set up AI assistants that handle small-business busywork. Backed by AI strategy and AI governance training from Johns Hopkins and Harvard.</dd></div>
+            <dt>The problem</dt><dd>Small firms and businesses hear a lot about AI and see very little of it working.</dd>
+            <dt>What I did</dt><dd>Designed and built four live sites with AI tools, including this one. For Law Firm Systems Co., I vibe-coded the site and used AI to build three industry-specific calculators. At Hustle &amp; Bot, I set up AI assistants that handle small-business busywork. Backed by AI strategy and AI governance training from Johns Hopkins and Harvard.</dd>
           </dl>
-          <div class="ledger">
-            <div><span>lawfirmsystemsco.com</span><span>site + 3 calculators</span></div>
-            <div><span>legalpricewatch.com</span><span>site</span></div>
-            <div><span>hustleandbot.com</span><span>site</span></div>
-            <div><span>catherinecrusher.com</span><span>this site</span></div>
-          </div>
         </div>
-      </div>
+        <div class="board ink">
+          <div class="row"><span>lawfirmsystemsco.com</span><b>site + 3 calculators</b></div>
+          <div class="row"><span>hustleandbot.com</span><b>site</b></div>
+          <div class="row"><span>legalpricewatch.com</span><b>site</b></div>
+          <div class="row"><span>catherinecrusher.com</span><b>this site</b></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- 02 VENTURES -->
   <section id="ventures">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">02 / Ventures</span><h2>Companies I'm building</h2></div>
+      <div class="head"><span class="num">02</span><h2 class="display">Companies I'm building</h2></div>
       <div class="ventures">
         <article class="venture">
-          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">lawfirmsystemsco.com</span></div>
-            <div class="view"><iframe src="https://lawfirmsystemsco.com" loading="lazy" tabindex="-1" aria-hidden="true" title="Law Firm Systems Co. website"></iframe><a href="https://lawfirmsystemsco.com" target="_blank" rel="noopener" aria-label="Visit lawfirmsystemsco.com"></a></div></div>
-          <h3>Law Firm Systems Co.</h3><span class="mono role">Co-founder · 2026–</span>
+          <div class="view"><iframe src="https://lawfirmsystemsco.com" loading="lazy" tabindex="-1" aria-hidden="true" title="Law Firm Systems Co. website"></iframe><a href="https://lawfirmsystemsco.com" target="_blank" rel="noopener" aria-label="Visit lawfirmsystemsco.com"></a></div>
+          <div class="txt"><span class="tag role">Co-founder · 2026–</span><h3>Law Firm Systems Co.</h3>
           <p>Client acquisition, capacity, and collections systems for law firms, from solo practices to 15 attorneys.</p>
-          <a class="link go" href="https://lawfirmsystemsco.com" target="_blank" rel="noopener">lawfirmsystemsco.com</a>
+          <a class="link go" href="https://lawfirmsystemsco.com" target="_blank" rel="noopener">lawfirmsystemsco.com</a></div>
         </article>
         <article class="venture">
-          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">hustleandbot.com</span></div>
-            <div class="view"><iframe src="https://hustleandbot.com" loading="lazy" tabindex="-1" aria-hidden="true" title="Hustle and Bot website"></iframe><a href="https://hustleandbot.com" target="_blank" rel="noopener" aria-label="Visit hustleandbot.com"></a></div></div>
-          <h3>Hustle &amp; Bot</h3><span class="mono role">Owner · 2026–</span>
+          <div class="view"><iframe src="https://hustleandbot.com" loading="lazy" tabindex="-1" aria-hidden="true" title="Hustle and Bot website"></iframe><a href="https://hustleandbot.com" target="_blank" rel="noopener" aria-label="Visit hustleandbot.com"></a></div>
+          <div class="txt"><span class="tag role">Owner · 2026–</span><h3>Hustle &amp; Bot</h3>
           <p>AI assistants for Main Street businesses across the Phoenix Valley: customer inquiries, scheduling, and the busywork in between. One-time setup.</p>
-          <a class="link go" href="https://hustleandbot.com" target="_blank" rel="noopener">hustleandbot.com</a>
+          <a class="link go" href="https://hustleandbot.com" target="_blank" rel="noopener">hustleandbot.com</a></div>
         </article>
         <article class="venture">
-          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">legalpricewatch.com</span></div>
-            <div class="view"><iframe src="https://legalpricewatch.com" loading="lazy" tabindex="-1" aria-hidden="true" title="legalpricewatch.com website"></iframe><a href="https://legalpricewatch.com" target="_blank" rel="noopener" aria-label="Visit legalpricewatch.com"></a></div></div>
-          <h3>legalpricewatch.com</h3><span class="mono role">Builder · 2026–</span>
+          <div class="view"><iframe src="https://legalpricewatch.com" loading="lazy" tabindex="-1" aria-hidden="true" title="legalpricewatch.com website"></iframe><a href="https://legalpricewatch.com" target="_blank" rel="noopener" aria-label="Visit legalpricewatch.com"></a></div>
+          <div class="txt"><span class="tag role">Builder · 2026–</span><h3>legalpricewatch.com</h3>
           <p>A site that makes legal pricing easier to see.</p>
-          <a class="link go" href="https://legalpricewatch.com" target="_blank" rel="noopener">legalpricewatch.com</a>
+          <a class="link go" href="https://legalpricewatch.com" target="_blank" rel="noopener">legalpricewatch.com</a></div>
         </article>
         <article class="venture">
-          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">mementomori.one</span></div>
-            <div class="view"><iframe src="https://mementomori.one" loading="lazy" tabindex="-1" aria-hidden="true" title="Memento Mori One website"></iframe><a href="https://mementomori.one" target="_blank" rel="noopener" aria-label="Visit mementomori.one"></a></div></div>
-          <h3>Memento Mori One</h3><span class="mono role">Founder · 2026–</span>
+          <div class="view"><iframe src="https://mementomori.one" loading="lazy" tabindex="-1" aria-hidden="true" title="Memento Mori One website"></iframe><a href="https://mementomori.one" target="_blank" rel="noopener" aria-label="Visit mementomori.one"></a></div>
+          <div class="txt"><span class="tag role">Founder · 2026–</span><h3>Memento Mori One</h3>
           <p>A platform for planning the music for a funeral or memorial.</p>
-          <a class="link go" href="https://mementomori.one" target="_blank" rel="noopener">mementomori.one</a>
+          <a class="link go" href="https://mementomori.one" target="_blank" rel="noopener">mementomori.one</a></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 03 BACKGROUND -->
   <section id="background">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">03 / Background</span><h2>Experience and education</h2></div>
-      <div class="timeline">
-        <div class="entry"><div class="side"><span class="mono">Jul 2026–</span></div><div><h3>Co-founder, Law Firm Systems Co.</h3><p>Lead client acquisition system design, consultation framework development, and growth strategy for law firm clients.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">Nov 2026–</span></div><div><h3>Owner, Hustle &amp; Bot</h3><p>AI setup for small businesses in the Phoenix Valley.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">Mar 2022–Jun 2026</span></div><div><h3>Senior Client Services Director, View Ridge Family Law &amp; Estate Planning</h3><p>Led client acquisition. Trained four non-attorney sales reps, cut the sales cycle from 23 days to about 10, designed the sales-to-legal handoff, coached intake, and co-implemented Lawmatics and LawPay. 2,000+ consultations, 1,071+ matters, $3.67M+ in new-client revenue. Seattle.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">Oct 2018–Sep 2021</span></div><div><h3>Owner and Head of Sales &amp; Marketing, Frozen Xplosion</h3><p>Grew revenue from $585K to $750K. Built national distribution with Walmart, Costco Business, Whole Foods, and US Foods, and Amazon FBA and FBM channels from scratch to $7.5K a month.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">2018</span></div><div><h3>Sabbatical</h3><p>Jiu-jitsu, Muay Thai, bodybuilding, stunt work for an indie film, and wing walking at 7,500 feet.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">Jan 2017–May 2018</span></div><div><h3>Territory Account Executive, EROAD</h3><p>Carried a $1.9M annual SaaS quota and hit the stretch goal in year one. Rookie of the Year; finished my final month at 119% of goal.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">Jul 2014–Oct 2016</span></div><div><h3>Strategic Enterprise Account Manager, InsideView</h3><p>Carried a $1.5M annual quota. Closed three new logos a quarter, twice the team average. Chosen by leadership to redesign the sales organization and train SDRs.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">2012–2014</span></div><div><h3>Account Executive, Nuance Communications (Varolii)</h3><p>Promoted from SDR to Account Executive in seven months. Closed $1M in bookings in my first eight months and cut the new-logo sales cycle from 18 months to five.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">2011–2012</span></div><div><h3>Account Executive, TLG Learning</h3><p>Managed Boeing, King County, REI, and the City of Seattle. Built a solution package that raised average deal size to six figures.</p></div></div>
-        <div class="entry"><div class="side"><span class="mono">1998–2007</span></div><div><h3>Earlier</h3><p>Project Manager, Timwood AB. Account Manager, BioControl Systems. Sales &amp; Marketing Manager, SASE Co., where I built the inside-sales onboarding program and led a team of ten.</p></div></div>
+      <div class="head"><span class="num">03</span><h2 class="display">Experience</h2></div>
+      <div class="tl">
+        <div class="item now"><span class="when">Jul 2026–now</span><div><h3>Co-founder, Law Firm Systems Co.</h3><p>Lead client acquisition system design, consultation framework development, and growth strategy for law firm clients.</p></div></div>
+        <div class="item now"><span class="when">Nov 2026–now</span><div><h3>Owner, Hustle &amp; Bot</h3><p>AI setup for small businesses in the Phoenix Valley.</p></div></div>
+        <div class="item"><span class="when">Mar 2022–Jun 2026</span><div><h3>Senior Client Services Director, View Ridge Family Law &amp; Estate Planning</h3><p>Led client acquisition. Trained four non-attorney sales reps, cut the sales cycle from 23 days to about 10, designed the sales-to-legal handoff, coached intake, and co-implemented Lawmatics and LawPay. 2,000+ consultations, 1,071+ matters, $3.67M+ in new-client revenue. Seattle.</p></div></div>
+        <div class="item"><span class="when">Oct 2018–Sep 2021</span><div><h3>Co-owner and Head of Sales &amp; Marketing, Frozen Xplosion</h3><p>Grew revenue from $585K to $750K. Built distribution and partnerships with Walmart, Costco Business, Whole Foods, US Foods, and Top Pot Doughnuts, plus Amazon FBA and FBM channels from scratch to $7.5K a month.</p></div></div>
+        <div class="item fun"><span class="when">2018</span><div><h3>Sabbatical</h3><p>Jiu-jitsu, Muay Thai, bodybuilding, stunt work for an indie film, and wing walking at 7,500 feet.</p></div></div>
+        <div class="item"><span class="when">Jan 2017–May 2018</span><div><h3>Territory Account Executive, EROAD</h3><p>Carried a $1.9M annual SaaS quota and hit the stretch goal in year one. Rookie of the Year; finished my final month at 119% of goal.</p></div></div>
+        <div class="item"><span class="when">Jul 2014–Oct 2016</span><div><h3>Strategic Enterprise Account Manager, InsideView</h3><p>Carried a $1.5M annual quota. Closed three new logos a quarter, twice the team average. Chosen by leadership to redesign the sales organization and train SDRs.</p></div></div>
+        <div class="item"><span class="when">2012–2014</span><div><h3>Account Executive, Nuance Communications (Varolii)</h3><p>Promoted from SDR to Account Executive in seven months. Closed $1M in bookings in my first eight months and cut the new-logo sales cycle from 18 months to five.</p></div></div>
+        <div class="item"><span class="when">2011–2012</span><div><h3>Account Executive, TLG Learning</h3><p>Managed Boeing, King County, REI, and the City of Seattle. Built a solution package that raised average deal size to six figures.</p></div></div>
+        <div class="item"><span class="when">1998–2007</span><div><h3>Earlier</h3><p>Project Manager, Timwood AB. Account Manager, BioControl Systems. Sales &amp; Marketing Manager, SASE Co., where I built the inside-sales onboarding program and led a team of ten.</p></div></div>
       </div>
-      <div class="creds" style="margin-top:40px">
+      <div class="creds">
         <div><strong>M.S., Legal Studies</strong><span>Pennsylvania Western University · Dec 2025 · 3.83 GPA</span></div>
         <div><strong>Certificate, AI Governance</strong><span>Harvard Data Science Initiative · Aug 2026</span></div>
         <div><strong>Certificate, AI Business Strategy</strong><span>Johns Hopkins · 2025 · 4.0</span></div>
@@ -312,30 +319,33 @@
     </div>
   </section>
 
-  <!-- 04 REFERENCES -->
-  <section id="references">
+  <section class="refs" id="references">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">04 / References</span><h2>From people I've worked with</h2></div>
-      <div class="entry ref"><div class="side"><span class="mono">Stephanie Chapman</span><span class="mono">TLG Learning</span></div><blockquote>She is an amazing rapport builder, understands critical business issues and identifies solutions to solve large business issues for her clients.</blockquote></div>
-      <div class="entry ref"><div class="side"><span class="mono">Jacqueline Besse</span></div><blockquote>Highly conscientious in planning, follow-through and organization of projects, Catherine delivered proactive solutions to customer problems… [she] helped to develop and implement strategy across our customer base.</blockquote></div>
-      <div class="entry ref"><div class="side"><span class="mono">Rasha Proctor</span></div><blockquote>Catherine was always engaged throughout the customer lifecycle and made sure that we are helping the client succeed at every step.</blockquote></div>
+      <div class="head"><span class="num">04</span><h2 class="display">What people say</h2></div>
+      <div class="quotes">
+        <figure><blockquote>She is an amazing rapport builder, understands critical business issues and identifies solutions to solve large business issues for her clients.</blockquote><figcaption>Stephanie Chapman<span>TLG Learning</span></figcaption></figure>
+        <figure><blockquote>Highly conscientious in planning, follow-through and organization of projects, Catherine delivered proactive solutions to customer problems… [she] helped to develop and implement strategy across our customer base.</blockquote><figcaption>Jacqueline Besse</figcaption></figure>
+        <figure><blockquote>Catherine was always engaged throughout the customer lifecycle and made sure that we are helping the client succeed at every step.</blockquote><figcaption>Rasha Proctor</figcaption></figure>
+      </div>
     </div>
   </section>
 
-  <!-- 05 CONTACT -->
   <section class="contact" id="contact">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">05 / Contact</span><h2>Get in touch</h2></div>
-      <div class="contact-grid">
-        <span class="mono">Phoenix, Arizona</span>
+      <div class="head"><span class="num">05</span></div>
+      <h2 class="display big">Let's talk.</h2>
+      <div class="cgrid">
         <div>
-          <p>For roles, projects, speaking, or a conversation about how your firm handles new clients.</p>
-          <div class="links">
+          <p>For roles, projects, speaking, or a conversation about how your firm handles new clients. Based in Phoenix, Arizona.</p>
+          <div class="acts">
             <a class="btn" href="https://tally.so/r/LDp1Vv" target="_blank" rel="noopener" data-tally-open="LDp1Vv" data-tally-layout="modal" data-tally-width="560" data-tally-emoji-text="👋" data-tally-emoji-animation="none">Send me a note</a>
             <a class="link" href="https://www.linkedin.com/in/catherinecrusher/" target="_blank" rel="noopener">LinkedIn</a>
             <a class="link" href="assets/Catherine-Crusher-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
           </div>
-          <p class="also">Law firm looking for help? <a class="link" href="https://lawfirmsystemsco.com" target="_blank" rel="noopener">Law Firm Systems Co.</a> &nbsp;·&nbsp; Small business that wants AI to take the busywork? <a class="link" href="https://hustleandbot.com" target="_blank" rel="noopener">Hustle &amp; Bot</a></p>
+        </div>
+        <div class="also">
+          <p>Law firm looking for help? <a href="https://lawfirmsystemsco.com" target="_blank" rel="noopener">Law Firm Systems Co. →</a></p>
+          <p>Small business that wants AI to take the busywork? <a href="https://hustleandbot.com" target="_blank" rel="noopener">Hustle &amp; Bot →</a></p>
         </div>
       </div>
     </div>
@@ -345,7 +355,6 @@
 <footer><div class="wrap"><span>© 2026 Catherine Crusher</span><span>Phoenix, Arizona</span></div></footer>
 
 <script>
-  // Pause / play for the portrait video
   (function(){
     var v=document.getElementById('heroVideo'), b=document.getElementById('pauseBtn');
     function sync(){b.textContent=v.paused?'Play':'Pause';}
@@ -353,7 +362,6 @@
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
     v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
   })();
-  // Scale the live site previews to fit their frames
   (function(){
     function fit(){document.querySelectorAll('.venture .view').forEach(function(el){var f=el.querySelector('iframe');if(f){f.style.transform='scale('+(el.clientWidth/1440)+')';}});}
     window.addEventListener('resize',fit);fit();
